@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:genz_test_db;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+  flyway:
+    enabled: false
+
+  mail:
+    host: localhost
+    port: 1025
+    username: ""
+    password: ""
+
+genz:
+  business:
+    email: test-business@example.com
+    whatsapp: 918248073438
+  security:
+    jwt:
+      secret: test-only-jwt-secret-key-that-is-at-least-32-bytes-long!
+      expiration-ms: 3600000
+    admin:
+      bootstrap-email: admin-test@example.com
+      bootstrap-password: TestPassword@123
+      bootstrap-name: Test Admin
+  uploads:
+    dir: ./target/test-uploads

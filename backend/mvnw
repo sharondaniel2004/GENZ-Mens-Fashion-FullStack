@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# GENZ Maven Wrapper for Linux/macOS/Git Bash (requires Java 21 JDK)
+if command -v mvn >/dev/null 2>&1; then
+  exec mvn "$@"
+fi
+
+MAVEN_VERSION="3.9.9"
+MAVEN_USER_HOME="${HOME}/.m2/wrapper/dists/apache-maven-${MAVEN_VERSION}"
+MAVEN_HOME="${MAVEN_USER_HOME}/apache-maven-${MAVEN_VERSION}"
+MAVEN_ZIP="${MAVEN_USER_HOME}/apache-maven-${MAVEN_VERSION}-bin.zip"
+MAVEN_URL="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/${MAVEN_VERSION}/apache-maven-${MAVEN_VERSION}-bin.zip"
+
+if [ ! -x "${MAVEN_HOME}/bin/mvn" ]; then
+  echo "Downloading Apache Maven ${MAVEN_VERSION}..."
+  mkdir -p "${MAVEN_USER_HOME}"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL "${MAVEN_URL}" -o "${MAVEN_ZIP}"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -qO "${MAVEN_ZIP}" "${MAVEN_URL}"
+  else
+    echo "ERROR: curl or wget is required to download Maven."
+    exit 1
+  fi
+  unzip -q -o "${MAVEN_ZIP}" -d "${MAVEN_USER_HOME}"
+  rm -f "${MAVEN_ZIP}"
+fi
+
+exec "${MAVEN_HOME}/bin/mvn" "$@"

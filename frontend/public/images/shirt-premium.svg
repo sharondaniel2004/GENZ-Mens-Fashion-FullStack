@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#0E0E10"/>
+  <rect x="36" y="36" width="728" height="928" stroke="#2F2F31" stroke-width="1"/>
+  <g transform="translate(150,185)">
+    <path d="M170 40 L250 18 L330 40 L445 110 L500 310 L405 345 L378 230 L378 585 L122 585 L122 230 L95 345 L0 310 L55 110 Z" fill="#242426" stroke="#C6FF00" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M188 35 L250 96 L312 35" stroke="#A1A1A1" stroke-width="2" fill="none"/>
+    <path d="M250 96 L250 585" stroke="#3A3A3D" stroke-width="2"/>
+    <circle cx="250" cy="175" r="4" fill="#C6FF00"/>
+    <circle cx="250" cy="245" r="4" fill="#C6FF00"/>
+    <circle cx="250" cy="315" r="4" fill="#C6FF00"/>
+    <circle cx="250" cy="385" r="4" fill="#C6FF00"/>
+    <rect x="160" y="210" width="60" height="68" stroke="#3E3E42" stroke-width="1.5"/>
+  </g>
+  <text x="64" y="102" fill="#C6FF00" font-family="sans-serif" font-size="18" letter-spacing="5" font-weight="600">GENZ // PREMIUM</text>
+  <text x="64" y="885" fill="#F5F3EF" font-family="sans-serif" font-size="24" letter-spacing="3" font-weight="700">STUDIO EDITION WEAVE</text>
+  <text x="64" y="922" fill="#A1A1A1" font-family="sans-serif" font-size="15" letter-spacing="2">SAMPLE PLACEHOLDER — UPLOAD STUDIO PHOTO IN ADMIN</text>
+</svg>
